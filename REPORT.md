@@ -41,7 +41,6 @@ _Đầu vào HOG và màu chưa chuẩn hóa đều có giá trị dương và �
 Dự đoán trong ±2 điểm: _Dự đoán trong ±2 điểm: 16/23 lượt đạt trong khoảng ±2 điểm (sai số trung bình +2.8 điểm do thường đoán thấp hơn thực tế; lệch lớn nhất ở A khi đoán 20.0% nhưng kết quả đạt 44.83%)._.
 
 ### 2b. Ba hình đã chọn để trình chiếu
-_(chọn 3 lượt cho underfit / overfit / phân kỳ hoặc hiện tượng nổi bật; mỗi hình một câu: tôi thấy gì, vì sao, đổi gì để sửa)_
 
 1.Underfit (A): Accuracy train 53.23% và val 44.83% đều thấp trong khi loss vẫn giảm ở epoch 10 — do đầu vào chưa chuẩn hóa làm bước học quá chậm; sửa bằng cách bật normalize=True (như B).
 2.Overfit (M, 6×256 ReLU): Train đạt 97.97% nhưng val chỉ 81.42% (chênh lệch lớn) — do mạng 6 lớp có nhiều tham số nhưng thiếu chính quy hóa; sửa bằng cách thu gọn kiến trúc hoặc thêm dropout và weight_decay.
